@@ -22,7 +22,11 @@ export const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp
 export async function api(path, data) {
   const res = await fetch(path, data === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const result = await res.json();
-  if (!res.ok) throw new Error(result.error || 'Não foi possível continuar.');
+  if (!res.ok) {
+    const error=new Error(result.error || 'Não foi possível continuar.');
+    error.status=res.status;
+    throw error;
+  }
   return result;
 }
 export function dateLabel(d) {

@@ -29,6 +29,9 @@ export function initialize() {
       ALTER TABLE studio_appointments ADD COLUMN IF NOT EXISTS archived boolean NOT NULL DEFAULT false;
       CREATE TABLE IF NOT EXISTS studio_settings (key text PRIMARY KEY, value jsonb NOT NULL);
       CREATE TABLE IF NOT EXISTS studio_sessions (token text PRIMARY KEY, expires timestamptz NOT NULL);
+      CREATE TABLE IF NOT EXISTS studio_client_sessions (
+        token text PRIMARY KEY, phone text NOT NULL, name text NOT NULL, expires timestamptz NOT NULL
+      );
       CREATE TABLE IF NOT EXISTS studio_attempts (id text PRIMARY KEY, count integer NOT NULL, expires timestamptz NOT NULL);
       CREATE TABLE IF NOT EXISTS studio_feedback (
         appointment_id text PRIMARY KEY REFERENCES studio_appointments(id),

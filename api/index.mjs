@@ -1,6 +1,7 @@
 import { randomBytes, createHash, timingSafeEqual } from 'node:crypto';
 import { services, validTime, validDate, minutes, slots, studioNow } from '../catalog.mjs';
 import { query, transaction, initialize, hours } from '../database.mjs';
+import { normalizePhone, normalizeName, validClientIdentity } from '../client-auth.mjs';
 
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const equal=(a,b)=>timingSafeEqual(Buffer.from(digest(a)),Buffer.from(digest(b)));
@@ -27,6 +28,13 @@ async function loggedIn(req) {
   return (await query('SELECT 1 FROM studio_sessions WHERE token=$1 AND expires>now()',[digest(t)])).rowCount>0;
 }
 const cookie=(value,age)=>'studio_session='+value+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+age;
+const clientCookie=(value,age)=>'client_session='+value+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age='+age;
+async function clientSession(req) {
+  const t=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('client_session='))?.slice(15);
+  if(!t || !/^[a-f0-9]{64}$/.test(t)) return null;
+  const r=await query('SELECT phone,name FROM studio_client_sessions WHERE token=$1 AND expires>now()',[digest(t)]);
+  return r.rows[0] || null;
+}
 async function busyFor(client,date) {
   return (await client.query("SELECT time,duration FROM studio_appointments WHERE date=$1 AND status<>'cancelado'",[date])).rows;
 }
@@ -78,6 +86,39 @@ export default async function handler(req,res) {
         return {id,service:s.name,date:b.date,time:b.time};
       });
       return result ? reply(res,201,result) : reply(res,409,{error:'Este horário não está mais disponível. Escolha outro.'});
+    }
+    if(req.method==='POST' && route==='client-login') {
+      const b=await body(req);
+      if(!validClientIdentity(b.name,b.phone))
+        return reply(res,400,{error:'Informe seu nome e telefone com DDD.'});
+      const phone=normalizePhone(b.phone), name=normalizeName(b.name);
+      const ip=digest(String(req.headers['x-forwarded-for']||'local').split(',')[0].trim());
+      const attempt=await query(`INSERT INTO studio_attempts(id,count,expires) VALUES ($1,1,now()+interval '15 minutes')
+        ON CONFLICT(id) DO UPDATE SET count=CASE WHEN studio_attempts.expires<now() THEN 1 ELSE studio_attempts.count+1 END,
+        expires=CASE WHEN studio_attempts.expires<now() THEN now()+interval '15 minutes' ELSE studio_attempts.expires END RETURNING count`,['client:'+ip]);
+      if(attempt.rows[0].count>10) return reply(res,429,{error:'Tente novamente em alguns minutos.'});
+      const found=await query(`SELECT 1 FROM studio_appointments
+        WHERE regexp_replace(phone,'[^0-9]','','g')=$1
+        AND lower(regexp_replace(trim(name),'[[:space:]]+',' ','g'))=$2 LIMIT 1`,[phone,name]);
+      if(!found.rowCount) return reply(res,401,{error:'Nome ou telefone não encontrado.'});
+      const t=randomBytes(32).toString('hex');
+      await query('INSERT INTO studio_client_sessions(token,phone,name,expires) VALUES ($1,$2,$3,now()+interval \'8 hours\')',[digest(t),phone,name]);
+      await query('DELETE FROM studio_attempts WHERE id=$1',['client:'+ip]);
+      return reply(res,200,{ok:true},{'Set-Cookie':clientCookie(t,28800)});
+    }
+    if(req.method==='GET' && route==='client-bookings') {
+      const session=await clientSession(req);
+      if(!session) return reply(res,401,{error:'Entre para consultar seus agendamentos.'});
+      const appointments=(await query(`SELECT id,service,date,time,status,created FROM studio_appointments
+        WHERE regexp_replace(phone,'[^0-9]','','g')=$1
+        AND lower(regexp_replace(trim(name),'[[:space:]]+',' ','g'))=$2
+        ORDER BY created DESC`,[session.phone,session.name])).rows;
+      return reply(res,200,{appointments});
+    }
+    if(req.method==='POST' && route==='client-logout') {
+      const t=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('client_session='))?.slice(15);
+      if(t && /^[a-f0-9]{64}$/.test(t)) await query('DELETE FROM studio_client_sessions WHERE token=$1',[digest(t)]);
+      return reply(res,200,{ok:true},{'Set-Cookie':clientCookie('',0)});
     }
     if(req.method==='POST' && route==='login') {
       if(!process.env.STUDIO_OWNER_PASSWORD || process.env.STUDIO_OWNER_PASSWORD.length<12)

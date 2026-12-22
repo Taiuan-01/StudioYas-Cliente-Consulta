@@ -14,6 +14,18 @@
       "destination": "/api/index?route=book"
     },
     {
+      "source": "/api/client/login",
+      "destination": "/api/index?route=client-login"
+    },
+    {
+      "source": "/api/client/bookings",
+      "destination": "/api/index?route=client-bookings"
+    },
+    {
+      "source": "/api/client/logout",
+      "destination": "/api/index?route=client-logout"
+    },
+    {
       "source": "/api/feedback",
       "destination": "/api/index?route=feedback"
     }

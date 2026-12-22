@@ -6,6 +6,7 @@ const grid = document.querySelector('#service-grid');
 const dialog = document.querySelector('#booking-dialog');
 const content = document.querySelector('#booking-content');
 const service = () => services.find(s=>s.id===selected);
+const statusNames={confirmado:'Confirmado',concluido:'Concluído',cancelado:'Cancelado'};
 function renderCards() {
   grid.innerHTML = services.filter(s=>s.category===category).map(s=>
     '<article class="service-card"><div class="service-icon">'+icon(s.icon)+'</div>'+
@@ -24,12 +25,52 @@ function openBooking(id='') {
   renderBooking(); dialog.showModal();
 }
 document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>openBooking()));
-document.querySelector('#my-bookings').addEventListener('click',()=>{
-  content.innerHTML='<h2>Meus agendamentos</h2><p class="muted">A consulta online ainda não está disponível. Para confirmar ou alterar um horário, fale com o studio pelo Instagram.</p>'+
-    '<div class="dialog-actions"><a class="solid-btn" href="https://www.instagram.com/studio__yas_/" target="_blank" rel="noopener">Falar com o studio</a><button class="text-btn" id="close-history">Fechar</button></div>';
+function showClientLogin(error='') {
+  content.innerHTML='<h2>Acesse seus agendamentos</h2><p class="muted">Use o nome e o telefone informados ao agendar.</p>'+
+    '<form id="client-login-form"><label class="field">Nome completo *<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>'+
+    '<label class="field">Telefone / WhatsApp com DDD *<input name="phone" type="tel" autocomplete="tel" required minlength="10" maxlength="25" placeholder="(11) 99999-9999"></label>'+
+    '<p class="form-error" role="alert">'+esc(error)+'</p><div class="dialog-actions"><button class="solid-btn" type="submit">Entrar</button><button class="text-btn" type="button" id="close-history">Fechar</button></div></form>';
   content.querySelector('#close-history').onclick=()=>dialog.close();
-  dialog.showModal();
-});
+  content.querySelector('#client-login-form').onsubmit=async e=>{
+    e.preventDefault();
+    const form=e.currentTarget, button=form.querySelector('[type=submit]'), errorArea=form.querySelector('.form-error');
+    button.disabled=true; errorArea.textContent='';
+    try {
+      await api('/api/client/login',Object.fromEntries(new FormData(form)));
+      await showClientBookings();
+    } catch(err) {
+      errorArea.textContent=err.message; button.disabled=false;
+    }
+  };
+  if(!dialog.open) dialog.showModal();
+}
+async function showClientBookings() {
+  content.innerHTML='<h2>Meus agendamentos</h2><p class="muted">Consultando seus horários…</p>';
+  if(!dialog.open) dialog.showModal();
+  try {
+    const result=await api('/api/client/bookings');
+    content.innerHTML='<h2>Meus agendamentos</h2><p class="muted">Somente os horários feitos com seu nome e telefone aparecem aqui.</p>'+
+      (result.appointments.length?'<div class="choose-list">'+result.appointments.map(a=>{
+        const serviceName=services.find(s=>s.id===a.service)?.name || a.service;
+        return '<div class="choose-row"><span>'+esc(serviceName)+'<small>'+esc(dateLabel(a.date))+' às '+esc(a.time)+'</small></span><span class="status '+a.status+'">'+statusNames[a.status]+'</span></div>';
+      }).join('')+'</div>':'<p class="muted">Nenhum agendamento encontrado.</p>')+
+      '<div class="dialog-actions"><button class="solid-btn" id="client-logout">Sair</button><button class="text-btn" id="close-history">Fechar</button></div>';
+    content.querySelector('#close-history').onclick=()=>dialog.close();
+    content.querySelector('#client-logout').onclick=async()=>{
+      try { await api('/api/client/logout',{}); showClientLogin(); }
+      catch(err) { showClientLogin(err.message); }
+    };
+  } catch(err) {
+    if(err.status===401) {
+      showClientLogin();
+      return;
+    }
+    content.innerHTML='<h2>Meus agendamentos</h2><p class="form-error" role="alert">'+esc(err.message)+'</p>'+
+      '<div class="dialog-actions"><button class="solid-btn" id="close-history">Fechar</button></div>';
+    content.querySelector('#close-history')?.addEventListener('click',()=>dialog.close());
+  }
+}
+document.querySelector('#my-bookings').addEventListener('click',showClientBookings);
 document.querySelector('#close-booking').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
 function progress() {
