@@ -4,8 +4,9 @@ import { services, defaultHours, slots, validDate, validTime } from './catalog.m
 test('Catálogo e horários disponíveis',()=>{
   const now={date:'2026-12-21',minute:600};
   const service=services.find(x=>x.id==='postica');
-  assert.equal(services.length,9);
-  assert.equal(services.some(x=>x.id==='remocao'||x.id==='encapsulada'),false);
+  assert.equal(services.length,10);
+  assert.equal(services.some(x=>x.id==='remocao'),true);
+  assert.equal(services.some(x=>x.id==='encapsulada'),false);
   assert.equal(validDate('2026-02-30'),false);
   assert.equal(validTime('25:00'),false);
   assert.ok(slots('2026-12-22',service,defaultHours,[],now).includes('09:00'));

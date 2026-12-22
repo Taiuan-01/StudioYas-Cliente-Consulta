@@ -7,6 +7,7 @@ export const services = [
   { id:'m-banho', name:'Banho em Gel', category:'Manutenção', price:35, duration:60, icon:'drop', description:'Manutenção do banho em gel.' },
   { id:'m-molde', name:'Molde F1', category:'Manutenção', price:50, duration:90, icon:'sparkle', description:'Manutenção do alongamento em molde F1.' },
   { id:'m-tips', name:'Gel na Tips', category:'Manutenção', price:55, duration:90, icon:'flower', description:'Manutenção do alongamento em tips.' },
+  { id:'remocao', name:'Remoção', category:'Extras', price:30, duration:45, icon:'brush', description:'Remoção cuidadosa do alongamento.' },
   { id:'reposicao', name:'Reposição de unha', category:'Extras', price:5, duration:30, icon:'almond', description:'Reposição de uma unha.' }
 ];
 export const defaultHours = {days:[1,2,3,4,5,6],open:'09:00',close:'18:00',blocked:[]};
