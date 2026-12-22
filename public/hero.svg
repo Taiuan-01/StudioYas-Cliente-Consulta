@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="silk" x2=".9" y2="1">
+      <stop stop-color="#3d0a19"/><stop offset=".24" stop-color="#681b30"/><stop offset=".43" stop-color="#a34a5c"/><stop offset=".55" stop-color="#64162a"/><stop offset=".77" stop-color="#390b19"/><stop offset="1" stop-color="#832d42"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#3f0b19"/><stop offset=".2" stop-color="#702337"/><stop offset=".38" stop-color="#bd6975"/><stop offset=".48" stop-color="#8c3549"/><stop offset=".67" stop-color="#4b1021"/><stop offset="1" stop-color="#77233a"/>
+    </linearGradient>
+    <linearGradient id="nude" x1="0" y1="0" x2="1" y2=".22">
+      <stop stop-color="#a95d63"/><stop offset=".13" stop-color="#d68886"/><stop offset=".38" stop-color="#efb8a7"/><stop offset=".62" stop-color="#e9a299"/><stop offset=".87" stop-color="#c87576"/><stop offset="1" stop-color="#a95864"/>
+    </linearGradient>
+    <linearGradient id="wine" x1="0" y1="0" x2="1" y2=".15">
+      <stop stop-color="#370915"/><stop offset=".17" stop-color="#6d112b"/><stop offset=".38" stop-color="#a6384c"/><stop offset=".57" stop-color="#841c36"/><stop offset=".83" stop-color="#510c20"/><stop offset="1" stop-color="#2f0814"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fce1b3"/><stop offset=".45" stop-color="#c38c57"/><stop offset=".7" stop-color="#fff0c8"/><stop offset="1" stop-color="#aa7145"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#e99691" stop-opacity=".35"/><stop offset="1" stop-color="#e99691" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-50%" y="-40%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <path id="nail" d="M0 0 C-30 32-49 88-47 140 C-46 170-27 189 0 190 C29 190 47 168 47 139 C47 87 29 31 0 0Z"/>
+    <clipPath id="clip"><use href="#nail"/></clipPath>
+  </defs>
+  <path fill="url(#silk)" d="M0 0h680v420H0z"/>
+  <path d="M-70 43C93 168 170 68 322 9S565-43 734 21V-40H-70Z" fill="url(#fold)"/>
+  <path d="M-45 362C111 286 153 334 285 368S516 435 726 301L728 450H-45Z" fill="url(#fold)"/>
+  <path d="M-20 377C154 312 204 405 370 410S580 366 710 330" fill="none" stroke="#d98488" stroke-opacity=".34" stroke-width="2"/>
+  <path d="M390-30C518 28 586 49 712 20L708-30Z" fill="url(#fold)"/>
+  <ellipse cx="410" cy="190" rx="280" ry="200" fill="url(#glow)"/>
+  <g opacity=".6" fill="none" stroke="url(#gold)">
+    <ellipse cx="510" cy="216" rx="116" ry="175" transform="rotate(34 510 216)" stroke-width="1.2"/>
+    <ellipse cx="512" cy="216" rx="124" ry="184" transform="rotate(34 512 216)" stroke-width=".6"/>
+  </g>
+  <g transform="translate(345 29) rotate(27)">
+    <use href="#nail" fill="#210610" opacity=".7" transform="translate(8 12)" filter="url(#shadow)"/>
+    <use href="#nail" fill="url(#wine)" stroke="#9f4557" stroke-width="1"/>
+    <path d="M-15 37C-31 66-35 101-33 128" fill="none" stroke="#f2b1a4" stroke-width="4" stroke-linecap="round" opacity=".47"/>
+    <path d="M-19 45C-28 61-33 79-35 94" fill="none" stroke="#ffddd0" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+  </g>
+  <g transform="translate(452 47) rotate(30) scale(1.18)">
+    <use href="#nail" fill="#210610" opacity=".7" transform="translate(8 12)" filter="url(#shadow)"/>
+    <use href="#nail" fill="url(#nude)" stroke="#db9a90" stroke-width="1"/>
+    <g clip-path="url(#clip)">
+      <path d="M-55-8H55V41C29 32 5 49-16 60-30 68-41 69-55 65Z" fill="url(#wine)"/>
+      <path d="M-54 66C-14 74 9 31 54 43" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+    </g>
+    <path d="M-27 79C-34 100-35 119-32 139" fill="none" stroke="#ffe1cd" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <path d="M-26 83C-31 97-33 109-33 119" fill="none" stroke="#fff0db" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g transform="translate(567 119) rotate(34) scale(.93)">
+    <use href="#nail" fill="#210610" opacity=".7" transform="translate(8 12)" filter="url(#shadow)"/>
+    <use href="#nail" fill="url(#nude)" stroke="#d88a83" stroke-width="1"/>
+    <g clip-path="url(#clip)" fill="none" stroke="url(#gold)">
+      <path d="M-49 61C-2 52-5 106 49 98M-50 66C-6 59-8 112 50 104" stroke-width="1.5"/>
+      <path d="M-46 74C-6 67-7 117 48 112" stroke-width=".8"/>
+    </g>
+    <path d="M-24 82C-32 101-35 123-32 138" stroke="#ffe0c8" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M585 51l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/>
+    <path d="M300 249l1.5 5.5 5.5 1.5-5.5 1.5-1.5 5.5-1.5-5.5-5.5-1.5 5.5-1.5Z"/>
+    <circle cx="603" cy="78" r="1.8"/><circle cx="286" cy="244" r="1.4"/>
+  </g>
+</svg>

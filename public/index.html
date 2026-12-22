@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f3ed">
+  <title>Yasmim Nails | Agendamento</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Yasmim Nails, início"><img class="brand-mark" src="/studio-icon.jpg" alt="">
+        <span class="brand-script">Yasmim<span class="brand-heart">♡</span></span>
+        <span class="brand-small">NAILS</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"><div class="second-photo"></div></div>
+      <div class="hero-copy">
+        <div class="eyebrow light"><span class="eyebrow-line"></span> STUDIO DE UNHAS</div>
+        <h1 id="hero-title">Unhas feitas<br>com <em>carinho.</em></h1>
+        <p>Um momento de cuidado para você. Escolha seu serviço e agende seu horário no Studio Yasmim Nails.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" data-book>Agendar horário <span data-icon="arrow"></span></button>
+          <button class="primary-btn" type="button" id="my-bookings">Meus agendamentos</button>
+        </div>
+      </div>
+    </section>
+    <section class="catalog" id="servicos" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> CATÁLOGO</div>
+          <h2 id="catalog-title">Nossos serviços</h2></div>
+        <p>Encontre o cuidado ideal para suas unhas.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Categorias de serviços">
+        <button role="tab" aria-selected="true" data-category="Serviços">Serviços</button>
+        <button role="tab" aria-selected="false" data-category="Manutenção">Manutenção</button>
+        <button role="tab" aria-selected="false" data-category="Extras">Extras</button>
+      </div>
+      <div class="service-grid" id="service-grid" aria-live="polite"></div>
+      <p class="catalog-note"><span data-icon="heart"></span> Manutenção recomendada entre 15 e 20 dias. Após esse período, consulte o studio sobre a avaliação das unhas.</p>
+    </section>
+    <section class="how-section" id="como-funciona">
+      <div class="eyebrow"><span class="eyebrow-line"></span> AGENDAMENTO</div>
+      <h2>Como funciona</h2>
+      <div class="steps">
+        <div><span>01</span><h3>Escolha o serviço</h3><p>Veja as opções e os valores no catálogo.</p></div>
+        <div><span>02</span><h3>Selecione o horário</h3><p>Escolha uma data e um horário disponível.</p></div>
+        <div><span>03</span><h3>Confirme seus dados</h3><p>Informe seu nome e telefone para reservar.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Yasmim Nails</span><a href="https://www.instagram.com/studio__yas_/" target="_blank" rel="noopener">Instagram do studio ↗</a></footer>
+  <dialog id="booking-dialog" class="booking-dialog">
+    <div class="dialog-top"><span class="eyebrow">AGENDAMENTO</span><button class="icon-btn" id="close-booking" aria-label="Fechar"><span data-icon="close"></span></button></div>
+    <div id="booking-content"></div>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/services",
+      "destination": "/api/index?route=services"
+    },
+    {
+      "source": "/api/availability",
+      "destination": "/api/index?route=availability"
+    },
+    {
+      "source": "/api/book",
+      "destination": "/api/index?route=book"
+    },
+    {
+      "source": "/api/feedback",
+      "destination": "/api/index?route=feedback"
+    }
+  ]
+}
