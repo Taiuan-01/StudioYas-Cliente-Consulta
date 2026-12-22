@@ -173,7 +173,7 @@ export default async function handler(req,res) {
     return reply(res,404,{error:'Página não encontrada.'});
   } catch(err) {
     if(err instanceof SyntaxError) return reply(res,400,{error:'Dados inválidos.'});
-    console.error('Falha ao processar a solicitação da agenda.');
+    console.error('Falha ao processar a solicitação da agenda.',err);
     return reply(res,500,{error:'Não foi possível concluir a operação.'});
   }
 }
