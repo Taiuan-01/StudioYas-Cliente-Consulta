@@ -28,6 +28,10 @@
     {
       "source": "/api/feedback",
       "destination": "/api/index?route=feedback"
+    },
+    {
+      "source": "/api/dates",
+      "destination": "/api/index?route=dates"
     }
   ]
 }

@@ -50,7 +50,7 @@ export default async function handler(req,res) {
     await initialize();
     if(req.method==='GET' && route==='dates') {
       const rows=(await query("SELECT DISTINCT date FROM studio_appointments WHERE status IN ('confirmado','concluido') AND date<=$1 ORDER BY date",['2028-12-31'])).rows;
-      return reply(res,200,{dates:rows.map(r=>r.date)});
+      return reply(res,200,{dates:rows.map(r=>r.date),blocked:(await hours()).blocked});
     }
     if(route==='feedback' && req.method==='GET') {
       const id=url.searchParams.get('id') || '';

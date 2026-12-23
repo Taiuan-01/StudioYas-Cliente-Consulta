@@ -76,6 +76,17 @@ dialog.addEventListener('click',e=>{if(e.target===dialog) dialog.close();});
 function progress() {
   return '<div class="progress"><span class="'+(step>=1?'current':'')+'">1 · Serviço</span><span class="'+(step>=2?'current':'')+'">2 · Horário</span><span class="'+(step>=3?'current':'')+'">3 · Dados</span></div>';
 }
+async function drawBookingCalendar() {
+  const root=content.querySelector('#booking-calendar');
+  if(!root) return;
+  try {
+    const result=await api('/api/dates');
+    if(!root.isConnected) return;
+    calendar(root,{value:date,blocked:result.blocked||[],onChange:d=>{date=d;time='';loadTimes();}});
+  } catch(err) {
+    if(root.isConnected) root.textContent=err.message;
+  }
+}
 function renderBooking() {
   if (step===1) {
     content.innerHTML=progress()+'<h2>Escolha o serviço</h2><p class="muted">Selecione o cuidado que deseja agendar.</p>'+
@@ -90,7 +101,7 @@ function renderBooking() {
       '<div class="dialog-actions"><button class="text-btn" id="back">Voltar</button><button class="solid-btn" id="next" disabled>Continuar '+icon('arrow')+'</button></div>';
     content.querySelector('#back').onclick=()=>{step=1;renderBooking();};
     content.querySelector('#next').onclick=()=>{if(time){step=3;renderBooking();}};
-    calendar(content.querySelector('#booking-calendar'),{value:date,onChange:d=>{date=d;time='';loadTimes();}});
+    drawBookingCalendar();
     loadTimes();
   } else if (step===3) {
     const s=service();
